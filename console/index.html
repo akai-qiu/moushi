@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moushi OS V2.0 · Control Center</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172239;--line:#26344e;--text:#e9eef8;--muted:#8e9bb2;--accent:#8ba7ff;--cyan:#70d5d0;--amber:#f2c879;--red:#ef8f98;--green:#80d5a7;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1a2a4a 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b2943;color:var(--text);padding:9px 12px;border-radius:10px}button:hover{border-color:var(--accent);background:#243554}.primary{background:#6e8ff0;color:#081126;border:0;font-weight:700}.danger{color:#ffb0b7}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);padding:22px 14px;background:#0d1425;position:sticky;top:0;height:100vh}.brand{padding:4px 10px 22px}.brand b{font-size:15px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);margin-top:5px}.navlabel{color:#66758f;font-size:10px;letter-spacing:1.5px;padding:16px 10px 7px}.nav button{display:flex;width:100%;align-items:center;gap:11px;text-align:left;background:transparent;border:0;color:#aab6ca;margin:2px 0;padding:10px}.nav button.active{background:#1a2944;color:white;border:1px solid #31466d}.ico{width:20px;text-align:center;color:var(--accent)}.sidefoot{position:absolute;bottom:18px;left:24px;right:18px;color:var(--muted);font-size:11px}.main{min-width:0}.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#0e1628cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.crumb{color:var(--muted)}.topright{display:flex;gap:9px;align-items:center}.status{font-size:11px;color:var(--green);border:1px solid #285541;padding:5px 9px;border-radius:30px}.content{max-width:1440px;margin:auto;padding:30px}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;gap:16px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.pagehead h1{font-size:25px;margin:5px 0}.sub{color:var(--muted);max-width:720px}.actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:15px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{background:linear-gradient(145deg,#151f34,#111a2c);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.panel h3{margin:0 0 12px;font-size:14px}.metric{font-size:28px;font-weight:700;margin:5px 0}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.metricrow{display:flex;justify-content:space-between;align-items:center}.tag{display:inline-flex;padding:4px 8px;border-radius:20px;background:#202e49;color:#b9c9ec;font-size:11px;margin:2px}.tag.green{color:var(--green);background:#17352e}.tag.amber{color:var(--amber);background:#3a3020}.tag.red{color:var(--red);background:#3b252e}.progress{height:6px;background:#27334a;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#6e8ff0,#70d5d0);border-radius:10px}.rowitem{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #253149}.rowitem:last-child{border:0}.rowitem b{font-weight:600}.rowitem small{display:block;color:var(--muted);margin-top:3px}.sectiontitle{font-size:12px;color:#aab8d0;margin:22px 0 10px;letter-spacing:.5px}.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed #35435c;border-radius:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:#aab8d0}.field input,.field select,.field textarea{width:100%;background:#0d1628;color:var(--text);border:1px solid #33425d;border-radius:9px;padding:10px;outline:none}.field textarea{min-height:84px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid #26344b;font-size:12px}.table th{color:#8493ad;font-weight:500}.table td{color:#d8e0ef}.tablewrap{overflow:auto}.view{display:none}.view.active{display:block}.quote{border-left:2px solid var(--accent);padding:8px 14px;color:#c5d0e4;background:#17243b;border-radius:0 9px 9px 0}.bar{display:flex;gap:6px;align-items:center}.bar span{font-size:11px;color:var(--muted);min-width:78px}.bar i{height:7px;border-radius:10px;background:#293a58;flex:1;overflow:hidden}.bar em{display:block;height:100%;background:#8ba7ff}.modalback{display:none;position:fixed;inset:0;background:#030713b8;z-index:20;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#131e32;border:1px solid #3b4b69;border-radius:18px;padding:22px;box-shadow:0 25px 80px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{font-size:18px}.footnote{color:#7887a1;font-size:11px;margin-top:18px}.toast{position:fixed;bottom:22px;right:22px;background:#263b5c;border:1px solid #5976ac;padding:11px 16px;border-radius:10px;display:none;z-index:30}.toast.show{display:block}
+@media(max-width:1050px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:10px;border:0;border-bottom:1px solid var(--line)}.brand{padding:8px}.nav{display:flex;overflow:auto}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;font-size:12px}.top{height:56px;padding:0 14px}.content{padding:18px 14px}.g4,.g3,.g2{grid-template-columns:1fr}.pagehead{display:block}.actions{margin-top:14px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><b>✦ MOUSHI STRATEGIST OS</b><small>个人首席谋士系统 · CONTROL CENTER</small></div>
+ <div class="navlabel">COMMAND</div>
+ <nav class="nav">
+  <button class="active" data-view="overview"><span class="ico">◈</span>战略总览</button>
+  <button data-view="projects"><span class="ico">▦</span>战略与项目</button>
+  <button data-view="tasks"><span class="ico">☷</span>任务指挥中心</button>
+  <button data-view="team"><span class="ico">♟</span>谋士团队</button>
+  <button data-view="council"><span class="ico">⌘</span>谋士议事厅</button>
+  <button data-view="decisions"><span class="ico">◇</span>决策与审批</button>
+ </nav>
+ <div class="navlabel">INTELLIGENCE</div>
+ <nav class="nav">
+  <button data-view="goals"><span class="ico">◎</span>目标与资源</button>
+  <button data-view="knowledge"><span class="ico">⌕</span>知识中心</button>
+  <button data-view="history"><span class="ico">◷</span>史官档案</button>
+  <button data-view="risks"><span class="ico">△</span>风险督察</button>
+  <button data-view="review"><span class="ico">↗</span>复盘与进化</button>
+  <button data-view="settings"><span class="ico">⚙</span>系统设置</button>
+ </nav>
+ <div class="sidefoot">SINGLE-AGENT MODE · 渐进自主<br>数据保存在当前浏览器</div>
+</aside>
+<main class="main">
+ <header class="top"><div class="crumb">个人首席谋士系统 <span class="muted">/</span> <b id="topname">战略总览</b></div><div class="topright"><span class="status" id="syncStatus">● 正在检查共享文件</span><button onclick="refreshShared()">从文件刷新</button><button onclick="showView('settings')">数据管理 ↗</button></div></header>
+ <div class="content">
+  <section class="view active" id="overview">
+   <div class="pagehead"><div><div class="eyebrow">STRATEGIC SITUATION</div><h1>战略总览</h1><div class="sub">把长期方向、当前重点、执行进展与关键风险放在同一张态势图上。</div></div><div class="actions"><button onclick="showView('decisions')">记录决策</button><button class="primary" onclick="openModal('task')">＋ 新建任务</button></div></div>
+   <div class="grid g4" id="metrics"></div>
+   <div class="grid g2" style="margin-top:15px">
+    <div class="panel"><div class="metricrow"><h3>当前战略重点</h3><span class="tag">FOCUS</span></div><div id="focuslist"></div></div>
+    <div class="panel"><div class="metricrow"><h3>执行态势</h3><span class="tiny">任务状态分布</span></div><div id="taskstats"></div></div>
+    <div class="panel"><div class="metricrow"><h3>近期关键任务</h3><button onclick="showView('tasks')">查看全部 →</button></div><div id="recenttasks"></div></div>
+    <div class="panel"><div class="metricrow"><h3>待审批事项</h3><span class="tag amber">需要关注</span></div><div id="pending"></div></div>
+   </div>
+   <div class="panel" style="border-color:#9b5963;margin-top:15px"><h3>首席谏臣 · 独立警告入口</h3><p>查看议事厅记录的异议与严重警告。</p><button onclick="showView('council')">打开谏言与盲审 →</button><div id="warningPreview"></div></div><div class="sectiontitle">SYSTEM PRINCIPLES</div><div class="grid g3">
+    <div class="panel"><b>战略远见</b><p class="muted">看方向、时机、长期价值与二阶影响。</p></div>
+    <div class="panel"><b>务实执行</b><p class="muted">看资源、依赖、优先级与可交付结果。</p></div>
+    <div class="panel"><b>独立质疑</b><p class="muted">挑战假设、暴露盲点，不以迎合代替判断。</p></div>
+   </div>
+  </section>
+  <section class="view" id="projects">
+   <div class="pagehead"><div><div class="eyebrow">STRATEGY & PORTFOLIO</div><h1>战略与项目</h1><div class="sub">将长期目标拆解为阶段目标、项目和可验收成果。</div></div><button class="primary" onclick="openModal('project')">＋ 新建项目</button></div>
+   <div class="grid g3" id="projectlist"></div>
+  </section>
+  <section class="view" id="tasks">
+   <div class="pagehead"><div><div class="eyebrow">EXECUTION COMMAND</div><h1>任务指挥中心</h1><div class="sub">明确优先级、截止时间、依赖关系与交付标准，让计划真正进入执行。</div></div><button class="primary" onclick="openModal('task')">＋ 新建任务</button></div>
+   <div class="panel"><div class="tablewrap"><table class="table"><thead><tr><th>任务</th><th>所属项目</th><th>优先级</th><th>截止日期</th><th>状态</th><th>操作</th></tr></thead><tbody id="tasktable"></tbody></table></div></div>
+  </section>
+  <section class="view" id="team"><div class="pagehead"><div><div class="eyebrow">INTERNAL FUNCTIONS</div><h1>谋士团队</h1><div class="sub">11 个内部职能由单 Agent 按需切换，不代表独立 Agent 在线运行。</div></div></div><div class="grid g3"><div class="panel"><span class="tag">内部职能 01</span><h3>首席谋士</h3><p class="muted">总负责与综合判断</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 02</span><h3>情报官</h3><p class="muted">信息收集、来源核验与未知标记</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 03</span><h3>领域专家</h3><p class="muted">领域知识和专业可行性</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 04</span><h3>战略分析官</h3><p class="muted">问题建模、选项与长期影响</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 05</span><h3>执行总管</h3><p class="muted">计划、依赖、进展和交付</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 06</span><h3>风险审查官</h3><p class="muted">风险登记、触发条件与应对</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 07</span><h3>质量验收官</h3><p class="muted">独立按标准验收</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 08</span><h3>史官与学习官</h3><p class="muted">历史归档、复盘与经验分层</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 09</span><h3>首席谏臣</h3><p class="muted">独立反方、挑战偏差并保留异议</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 10</span><h3>目标校准官</h3><p class="muted">检查行动与长期目标一致性</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div><div class="panel"><span class="tag">内部职能 11</span><h3>资源统筹官</h3><p class="muted">时间、精力、资金、能力与机会成本</p><span class="tiny">权限：依系统授权边界；状态：按任务调用</span></div></div></section>
+<section class="view" id="goals"><div class="pagehead"><div><div class="eyebrow">GOALS & RESOURCES</div><h1>目标与资源</h1><div class="sub">检查项目关联目标，记录时间、精力与投入机会成本。</div></div><button class="primary" onclick="openGoal()">＋ 记录目标评估</button></div><div class="grid g2"><div class="panel"><h3>目标层级</h3><p>长期愿景 → 长期目标 → 阶段目标 → 项目 → 任务 → 行动</p><div id="goalrecords"></div></div><div class="panel"><h3>资源与机会成本</h3><p class="muted">时间 · 精力 · 资金 · 技能 · 知识 · 工具 · 人际关系 · 外部支持</p><div id="resourcerecords"></div><div class="field"><label>资源评估记录</label><textarea id="resourceinput" placeholder="当前占用、冲突、机会成本、增加/减少/暂停建议"></textarea></div><button onclick="saveResource()">保存资源记录</button></div></div></section>
+<section class="view" id="council">
+   <div class="pagehead"><div><div class="eyebrow">STRUCTURED SELF-REVIEW</div><h1>谋士议事厅</h1><div class="sub">以三个分析视角完成结构化自审。当前系统只有一个 Agent，不代表三个独立 Agent。</div></div><span class="tag amber">单 Agent · 内部多视角</span></div>
+   <div class="panel" style="margin-bottom:15px;border-color:#9b5963"><h3>谏臣独立盲审</h3><p class="muted">重大决策应先形成谏臣意见，再查看其他职能结论。单上下文无法隔离时标记“顺序模拟，独立性有限”。</p><textarea id="dissentInput" placeholder="最强反方论据、未验证假设、失败路径、暂停条件"></textarea><button onclick="saveDissent()">记录谏言</button><div id="dissentRecords"></div></div><div class="grid g3">
+    <div class="panel"><span class="tag">诸葛视角</span><h3 style="margin-top:12px">战略远见</h3><p class="muted">长期方向、时机、布局、机会成本、二阶影响。</p><div class="tiny">核心追问：这件事对长期位置有什么改变？</div></div>
+    <div class="panel"><span class="tag green">管仲视角</span><h3 style="margin-top:12px">务实治理</h3><p class="muted">资源、激励、可行性、流程、协同与落地。</p><div class="tiny">核心追问：以现有资源，怎样做成？</div></div>
+    <div class="panel"><span class="tag red">魏征视角</span><h3 style="margin-top:12px">批判审查</h3><p class="muted">反方论证、盲点、风险、伦理与意外后果。</p><div class="tiny">核心追问：这个判断最可能错在哪里？</div></div>
+   </div>
+   <div class="panel" style="margin-top:15px"><h3>五阶段议事流程</h3><div class="rowitem"><b>01 · 初步分析</b><span class="muted">各视角独立形成初判</span></div><div class="rowitem"><b>02 · 交叉审查</b><span class="muted">检查假设、遗漏与证据</span></div><div class="rowitem"><b>03 · 对抗性挑战</b><span class="muted">构造最强反方观点</span></div><div class="rowitem"><b>04 · 修订判断</b><span class="muted">吸收有效异议，更新结论</span></div><div class="rowitem"><b>05 · 最终报告</b><span class="muted">建议、理由、风险、信心与下一步</span></div><p class="footnote">此界面用于记录和呈现分析框架；不会在浏览器中自动调用模型或生成真实的多 Agent 协作。</p></div>
+  </section>
+  <section class="view" id="decisions">
+   <div class="pagehead"><div><div class="eyebrow">DECISION & AUTHORIZATION</div><h1>决策与审批</h1><div class="sub">保留重要决策的背景、选项、理由、预期结果和审批状态。</div></div><button class="primary" onclick="openModal('decision')">＋ 记录决策</button></div>
+   <div class="panel"><div class="tablewrap"><table class="table"><thead><tr><th>决策事项</th><th>推荐方案</th><th>风险等级</th><th>审批状态</th><th>日期</th></tr></thead><tbody id="decisiontable"></tbody></table></div></div>
+  </section>
+  <section class="view" id="knowledge">
+   <div class="pagehead"><div><div class="eyebrow">KNOWLEDGE & EVIDENCE</div><h1>知识中心</h1><div class="sub">区分个人知识与公共知识；重要结论保留证据、可信度和适用边界。</div></div><button class="primary" onclick="openModal('knowledge')">＋ 新增知识卡</button></div>
+   <div class="grid g2"><div class="panel"><h3>个人知识库</h3><p class="muted">用户确认的目标、偏好、约束、决策、进行中的项目与经验。</p><div id="personalKnowledge"></div></div><div class="panel"><h3>公共知识库</h3><p class="muted">外部事实、研究、方法论与领域知识，需记录来源。</p><div id="publicKnowledge"></div></div></div>
+  </section>
+  <section class="view" id="history">
+   <div class="pagehead"><div><div class="eyebrow">HISTORIAN ARCHIVE</div><h1>史官档案</h1><div class="sub">让重要经历、选择与结果可追溯，避免重复犯错。</div></div><button class="primary" onclick="openModal('history')">＋ 新增档案</button></div>
+   <div class="grid g3" id="archives"></div>
+  </section>
+  <section class="view" id="risks">
+   <div class="pagehead"><div><div class="eyebrow">RISK & OVERSIGHT</div><h1>风险督察</h1><div class="sub">关注目标偏移、进度延误、关键依赖、资源不足与权限边界。</div></div><button class="primary" onclick="openModal('risk')">＋ 登记风险</button></div>
+   <div class="panel"><div class="tablewrap"><table class="table"><thead><tr><th>风险事项</th><th>影响</th><th>概率</th><th>应对措施</th><th>状态</th></tr></thead><tbody id="risktable"></tbody></table></div></div>
+  </section>
+  <section class="view" id="review">
+   <div class="pagehead"><div><div class="eyebrow">RETROSPECTIVE & EVOLUTION</div><h1>复盘与进化</h1><div class="sub">比较预期与实际，校准判断，沉淀可迁移的方法，而不是只记录感想。</div></div><button class="primary" onclick="openModal('review')">＋ 新增复盘</button></div>
+   <div class="grid g2"><div class="panel"><h3>复盘记录</h3><div id="reviewlist"></div></div><div class="panel"><h3>复盘检查框架</h3><div class="rowitem"><b>预期</b><span class="muted">当时认为会发生什么？</span></div><div class="rowitem"><b>结果</b><span class="muted">实际发生了什么？</span></div><div class="rowitem"><b>偏差</b><span class="muted">哪些假设、判断或执行出了偏差？</span></div><div class="rowitem"><b>校准</b><span class="muted">下次应调整什么判断或做法？</span></div><div class="rowitem"><b>迁移</b><span class="muted">这条经验适用于哪些类似场景？</span></div></div></div>
+  </section>
+  <section class="view" id="settings">
+   <div class="pagehead"><div><div class="eyebrow">SYSTEM CONFIGURATION</div><h1>系统设置与数据管理</h1><div class="sub">查看当前运行边界，导入导出本地数据。当前 HTML 与 Skill 尚未自动双向同步。</div></div></div>
+   <div class="grid g2">
+    <div class="panel"><h3>运行配置</h3><div class="rowitem"><b>系统范围</b><span class="tag">全领域</span></div><div class="rowitem"><b>自主程度</b><span class="tag green">渐进自主</span></div><div class="rowitem"><b>工作风格</b><span class="tag">战略 + 执行</span></div><div class="rowitem"><b>Agent 架构</b><span class="tag amber">单 Agent</span></div><div class="rowitem"><b>权限规则</b><span class="muted">重大、不可逆或高影响事项需明确审批</span></div></div>
+    <div class="panel"><h3>数据管理</h3><p class="muted">数据保存在当前浏览器 localStorage。建议定期导出备份。</p><div class="actions"><button class="primary" onclick="exportData()">导出 JSON 备份</button><button onclick="document.getElementById('importfile').click()">导入 JSON</button><button class="danger" onclick="resetData()">恢复初始示例</button><input id="importfile" type="file" accept=".json,application/json" hidden onchange="importData(event)"></div><p class="footnote">导入会覆盖当前控制台数据。请先导出备份。</p></div>
+   </div>
+   <div class="panel" style="margin-top:15px"><h3>系统能力边界</h3><p class="muted">本页面通过本地 HTTP 读取同目录上级的 moushi-data.json。Agent 写入数据，页面读取展示；页面本地编辑仍保存在浏览器缓存，不会回写共享文件。没有后台 Agent，也不与外部应用同步。</p></div>
+  </section>
+ </div>
+</main>
+</div>
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h2 id="modaltitle">新增</h2><button onclick="closeModal()">✕</button></div><div id="modalbody"></div><div class="actions" style="justify-content:flex-end;margin-top:16px"><button onclick="closeModal()">取消</button><button class="primary" id="savebtn">保存</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='moushi_control_center_v2';
+const SHARED_URL='../moushi-data.json'; let syncMode='cache';
+const seed={
+ projects:[
+  {name:'个人能力养成与实战',goal:'通过持续实践建立可迁移的通用与专业能力',progress:35,status:'进行中',priority:'高'},
+  {name:'两轮电动车骑行 App',goal:'完成可交付的 IoT 骑行产品体验方案',progress:62,status:'进行中',priority:'高'},
+  {name:'UI 设计与 AI 应用知识系统',goal:'形成可持续维护、可检索的设计知识库',progress:20,status:'规划中',priority:'中'}
+ ],
+ tasks:[
+  {name:'梳理本周最重要的三个成果',project:'个人能力养成与实战',priority:'高',due:'2026-12-05',status:'进行中'},
+  {name:'检查骑行 App 核心流程闭环',project:'两轮电动车骑行 App',priority:'高',due:'2026-12-08',status:'待开始'},
+  {name:'整理知识库分类与录入规范',project:'UI 设计与 AI 应用知识系统',priority:'中',due:'2026-12-12',status:'待开始'}
+ ],
+ decisions:[{name:'是否启动控制台 V0.1',choice:'先完成本地可用版本',risk:'低',approval:'已确认',date:'2026-12-03'}],
+ knowledge:[
+  {name:'系统自主程度',type:'个人',detail:'渐进自主：主动分析规划，重大事项先审批',source:'用户明确选择',confidence:'高'},
+  {name:'证据卡规范',type:'公共',detail:'记录主张、来源、日期、证据、反证、可信度与边界',source:'系统方法规范',confidence:'高'}
+ ],
+ history:[
+  {type:'人物',detail:'记录重要人物、关系背景与互动经验'},
+  {type:'事件',detail:'记录重要经历、关键节点与环境变化'},
+  {type:'决策',detail:'记录选择、理由、预期和实际结果'},
+  {type:'项目',detail:'记录项目过程、里程碑与交付成果'},
+  {type:'知识',detail:'记录可复用知识、证据与来源'},
+  {type:'经验教训',detail:'记录错误、成功因素与可迁移方法'}
+ ],
+ risks:[{name:'Skill 与 HTML 数据尚未自动同步',impact:'中',probability:'高',mitigation:'先用 JSON 导入导出；后续接入 API / 文件工具',status:'已识别'}],
+ reviews:[{name:'系统 V1.1 结构复核',expected:'形成单 Agent、全领域、渐进自主的统一规则',actual:'完成核心规则与控制台原型',lesson:'明确区分内部多视角与真实多 Agent；数据联动能力必须如实标注',date:'2026-12-03'}]
+};
+let data=load(); data.goals ||= []; data.resources ||= []; data.dissent ||= []; data.settings ||= {theme:'dark'};
+function load(){try{return normalize(JSON.parse(localStorage.getItem(KEY))||structuredClone(seed))}catch(e){return normalize(structuredClone(seed))}}
+function normalize(x){for(const k of ['projects','tasks','decisions','knowledge','history','risks','reviews','goals','resources','dissent'])if(!Array.isArray(x[k]))x[k]=[];x.tasks.forEach(t=>{t.deliverable??='';t.acceptance??='';t.id??=makeId('task')});x.decisions.forEach(d=>{d.id??=makeId('decision');d.dissent??=''});return x}
+function makeId(type){return type+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+function syncLabel(msg){const e=document.getElementById('syncStatus');if(e)e.textContent=msg}
+async function refreshShared(){syncLabel('● 正在读取共享文件');try{const r=await fetch(SHARED_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const x=normalize(await r.json());for(const k of Object.keys(data))if(Array.isArray(data[k])&&Array.isArray(x[k]))data[k]=x[k];localStorage.setItem(KEY,JSON.stringify(data));syncMode='shared';render();syncLabel('● 已读取共享文件')}catch(e){syncLabel('● 共享文件不可用，显示浏览器缓存')}}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();if(syncMode==='shared')syncLabel('● 文件数据已载入；页面编辑仅存浏览器')}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showToast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+const names={team:'谋士团队',goals:'目标与资源',overview:'战略总览',projects:'战略与项目',tasks:'任务指挥中心',council:'谋士议事厅',decisions:'决策与审批',knowledge:'知识中心',history:'史官档案',risks:'风险督察',review:'复盘与进化',settings:'系统设置'};
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));document.getElementById('topname').textContent=names[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function pill(v){let c=v==='高'||v==='高风险'?'red':v==='中'?'amber':'green';return `<span class="tag ${c}">${esc(v)}</span>`}
+function render(){
+ const gr=document.getElementById('goalrecords');if(gr)gr.innerHTML=(data.goals||[]).map(x=>`<div class="rowitem"><b>${esc(x)}</b></div>`).join('')||'<div class="empty">暂无目标评估记录</div>';const rr=document.getElementById('resourcerecords');if(rr)rr.innerHTML=(data.resources||[]).map(x=>`<div class="rowitem">${esc(x)}</div>`).join('')||'<div class="empty">暂无资源评估</div>';const dr=document.getElementById('dissentRecords');if(dr)dr.innerHTML=(data.dissent||[]).map(x=>`<div class="quote">${esc(x)}</div>`).join('')||'<div class="empty">尚无谏言</div>';const wp=document.getElementById('warningPreview');if(wp)wp.innerHTML=(data.dissent||[]).slice(0,2).map(x=>`<p class="quote">${esc(x)}</p>`).join('')||'<p class="muted">暂无记录</p>';
+
+ const active=data.tasks.filter(t=>t.status==='进行中').length, pending=data.decisions.filter(d=>d.approval==='待审批').length, high=data.risks.filter(r=>r.status!=='已解决').length;
+ document.getElementById('metrics').innerHTML=[
+ ['战略项目',data.projects.length,'持续推进的项目组合'],
+ ['进行中任务',active,'正在执行的任务'],
+ ['待审批事项',pending,'需要你作出授权的事项'],
+ ['关注风险',high,'尚未关闭的风险项']
+ ].map(x=>`<div class="panel"><div class="tiny">${x[0]}</div><div class="metric">${x[1]}</div><div class="tiny">${x[2]}</div></div>`).join('');
+ document.getElementById('focuslist').innerHTML=data.projects.slice(0,4).map(p=>`<div class="rowitem"><div><b>${esc(p.name)}</b><small>${esc(p.goal)}</small><div class="progress"><i style="width:${Math.min(100,+p.progress||0)}%"></i></div></div><b>${p.progress}%</b></div>`).join('')||'<div class="empty">还没有战略项目</div>';
+ const counts=['待开始','进行中','已完成','受阻'].map(s=>[s,data.tasks.filter(t=>t.status===s).length]);
+ document.getElementById('taskstats').innerHTML=counts.map(([s,n])=>`<div class="bar"><span>${s} · ${n}</span><i><em style="width:${data.tasks.length?n/data.tasks.length*100:0}%"></em></i></div>`).join('');
+ document.getElementById('recenttasks').innerHTML=data.tasks.slice(0,4).map(t=>`<div class="rowitem"><div><b>${esc(t.name)}</b><small>${esc(t.project)} · ${esc(t.due||'未设置日期')}</small></div>${pill(t.status)}</div>`).join('')||'<div class="empty">暂无任务</div>';
+ document.getElementById('pending').innerHTML=data.decisions.filter(d=>d.approval==='待审批').map(d=>`<div class="rowitem"><div><b>${esc(d.name)}</b><small>推荐：${esc(d.choice)}</small></div>${pill('待审批')}</div>`).join('')||'<div class="empty">当前没有待审批事项</div>';
+ document.getElementById('projectlist').innerHTML=data.projects.map((p,i)=>`<div class="panel"><div class="metricrow"><span class="tag">${esc(p.status)}</span>${pill(p.priority)}</div><h3 style="margin-top:14px">${esc(p.name)}</h3><p class="muted">${esc(p.goal)}</p><div class="metric">${p.progress}%</div><div class="progress"><i style="width:${p.progress}%"></i></div><div class="tiny">项目进度</div><div class="actions" style="margin-top:14px"><button onclick="editProgress(${i})">更新进度</button><button onclick="removeItem('projects',${i})">删除</button></div></div>`).join('')||'<div class="empty">还没有项目，点击右上角创建</div>';
+ document.getElementById('tasktable').innerHTML=data.tasks.map((t,i)=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.project)}</td><td>${pill(t.priority)}</td><td>${esc(t.due||'—')}</td><td><select onchange="changeTask(${i},this.value)" style="background:#101a2c;color:white;border:1px solid #34435d;padding:5px;border-radius:7px">${['待开始','进行中','已完成','受阻'].map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button onclick="removeItem('tasks',${i})">删除</button></td></tr>`).join('')||'<tr><td colspan="6">暂无任务</td></tr>';
+ document.getElementById('decisiontable').innerHTML=data.decisions.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.choice)}</td><td>${pill(d.risk)}</td><td>${pill(d.approval)}</td><td>${esc(d.date||'—')}</td></tr>`).join('')||'<tr><td colspan="5">暂无决策记录</td></tr>';
+ document.getElementById('personalKnowledge').innerHTML=knowledgeCards('个人');document.getElementById('publicKnowledge').innerHTML=knowledgeCards('公共');
+ document.getElementById('archives').innerHTML=data.history.map((h,i)=>`<div class="panel"><span class="tag">${esc(h.type)}</span><h3 style="margin-top:12px">${esc(h.type)}档案</h3><p class="muted">${esc(h.detail)}</p><button onclick="removeItem('history',${i})">移除</button></div>`).join('');
+ document.getElementById('risktable').innerHTML=data.risks.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.impact)}</td><td>${esc(r.probability)}</td><td>${esc(r.mitigation)}</td><td>${pill(r.status)}</td></tr>`).join('')||'<tr><td colspan="5">暂无风险</td></tr>';
+ document.getElementById('reviewlist').innerHTML=data.reviews.map(r=>`<div class="rowitem"><div><b>${esc(r.name)}</b><small>${esc(r.date||'')}</small><p class="muted">${esc(r.lesson)}</p></div></div>`).join('')||'<div class="empty">暂无复盘记录</div>';
+}
+function knowledgeCards(type){let arr=data.knowledge.filter(k=>k.type===type);return arr.map((k,i)=>`<div class="rowitem"><div><b>${esc(k.name)}</b><small>${esc(k.detail)}</small><small>来源：${esc(k.source)} · 可信度：${esc(k.confidence)}</small></div><button onclick="removeKnowledge(${data.knowledge.indexOf(k)})">×</button></div>`).join('')||'<div class="empty">暂无知识卡</div>'}
+function openGoal(){let x=prompt('目标校准记录：目标、阶段、项目关联、一致性、偏离与建议');if(x){data.goals.unshift(x);save();showToast('目标评估已保存')}}function saveResource(){let e=document.getElementById('resourceinput');if(e&&e.value.trim()){data.resources.unshift(e.value.trim());e.value='';save();showToast('资源评估已保存')}}function saveDissent(){let e=document.getElementById('dissentInput');if(e&&e.value.trim()){data.dissent.unshift(e.value.trim());e.value='';save();showToast('谏言已记录')}}
+function changeTask(i,v){data.tasks[i].status=v;save()}
+function removeItem(k,i){if(confirm('确定删除这条记录？')){data[k].splice(i,1);save()}}
+function removeKnowledge(i){data.knowledge.splice(i,1);save()}
+function editProgress(i){let n=prompt('输入项目进度（0–100）',data.projects[i].progress);if(n!==null&&n!==''&&!isNaN(n)){data.projects[i].progress=Math.max(0,Math.min(100,+n));save()}}
+let currentType='';
+function field(label,name,placeholder='',type='text'){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" /></div>`}
+function selectField(label,name,opts){return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(x=>`<option>${x}</option>`).join('')}</select></div>`}
+function area(label,name,placeholder){return `<div class="field"><label>${label}</label><textarea name="${name}" placeholder="${placeholder}"></textarea></div>`}
+function openModal(type){currentType=type;let title='',body='';
+ if(type==='task'){title='新建任务';body=field('任务名称','name','要完成的具体成果')+selectField('所属项目','project',['未归属',...data.projects.map(p=>p.name)])+`<div class="formgrid">${selectField('优先级','priority',['高','中','低'])}${field('截止日期','due','','date')}</div>`+selectField('状态','status',['待开始','进行中','受阻','已完成'])}
+ if(type==='project'){title='新建项目';body=field('项目名称','name')+area('预期目标','goal','项目要带来什么结果？')+`<div class="formgrid">${field('当前进度（0–100）','progress','0','number')}${selectField('优先级','priority',['高','中','低'])}</div>`+selectField('状态','status',['规划中','进行中','已暂停','已完成'])}
+ if(type==='decision'){title='记录决策';body=field('决策事项','name')+area('推荐方案','choice','选择什么，以及为什么')+`<div class="formgrid">${selectField('风险等级','risk',['低','中','高'])}${selectField('审批状态','approval',['待审批','已确认','暂缓','已拒绝'])}</div>`}
+ if(type==='knowledge'){title='新增知识卡';body=field('知识主题','name')+area('内容摘要','detail','记录核心结论、方法或事实')+`<div class="formgrid">${selectField('知识类型','type',['个人','公共'])}${selectField('可信度','confidence',['高','中','低'])}</div>`+field('来源','source','来源、链接或用户确认')}
+ if(type==='history'){title='新增史官档案';body=selectField('档案类别','type',['人物','事件','决策','项目','知识','经验教训'])+area('档案内容','detail','记录事实、过程与关键细节')}
+ if(type==='risk'){title='登记风险';body=field('风险事项','name')+`<div class="formgrid">${selectField('影响程度','impact',['高','中','低'])}${selectField('发生概率','probability',['高','中','低'])}</div>`+area('应对措施','mitigation','预防、缓解或应急措施')+selectField('状态','status',['已识别','处理中','已解决'])}
+ if(type==='review'){title='新增复盘';body=field('复盘主题','name')+`<div class="formgrid">${field('日期','date','','date')}${field('预期结果','expected')}</div>`+area('实际结果','actual','实际发生了什么？')+area('经验教训','lesson','偏差原因与下次调整')}
+ document.getElementById('modaltitle').textContent=title;document.getElementById('modalbody').innerHTML=body;document.getElementById('modalback').classList.add('show');
+ document.getElementById('savebtn').onclick=saveModal;
+}
+function closeModal(){document.getElementById('modalback').classList.remove('show')}
+function saveModal(){let f=new FormData(document.createElement('form'));document.querySelectorAll('#modalbody [name]').forEach(x=>f.append(x.name,x.value));let o=Object.fromEntries(f.entries());if(!o.name&&currentType!=='history'){showToast('请填写名称');return}
+ if(currentType==='task'){o.id=makeId('task');o.deliverable='';o.acceptance='';data.tasks.unshift(o)}
+ if(currentType==='project'){o.progress=+o.progress||0;data.projects.unshift(o)}
+ if(currentType==='decision'){o.id=makeId('decision');o.dissent='';o.date=new Date().toISOString().slice(0,10);data.decisions.unshift(o)}
+ if(currentType==='knowledge')data.knowledge.unshift(o);
+ if(currentType==='history')data.history.unshift(o);
+ if(currentType==='risk')data.risks.unshift(o);
+ if(currentType==='review')data.reviews.unshift(o);
+ closeModal();save();showToast('已保存到本地控制台');
+}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-chief-strategist-data.json';a.click();URL.revokeObjectURL(a.href);showToast('备份文件已生成')}
+function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);['projects','tasks','decisions','knowledge','history','risks','reviews','goals','resources','dissent'].forEach(k=>{if(x[k]!==undefined&&!Array.isArray(x[k]))throw Error('invalid')});data=normalize(x);save();showToast('数据导入成功')}catch(err){alert('导入失败：JSON 格式或字段不正确')}};r.readAsText(file);e.target.value=''}
+function resetData(){if(confirm('确定恢复初始示例？当前本地数据将被覆盖。')){data=structuredClone(seed);save();showToast('已恢复初始示例')}}
+render(); refreshShared();
+</script>
+</body></html>

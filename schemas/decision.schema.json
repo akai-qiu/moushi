@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "decision",
+  "type": "object",
+  "properties": {
+    "topic": {
+      "type": "string"
+    },
+    "options": {
+      "type": "string"
+    },
+    "dissent": {
+      "type": "string"
+    },
+    "recommendation": {
+      "type": "string"
+    },
+    "approval": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "topic",
+    "options",
+    "dissent",
+    "recommendation",
+    "approval"
+  ]
+}

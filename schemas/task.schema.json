@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "task",
+  "type": "object",
+  "properties": {
+    "objective": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "deliverable": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "acceptance": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "objective",
+    "owner",
+    "deliverable",
+    "priority",
+    "status",
+    "acceptance"
+  ]
+}

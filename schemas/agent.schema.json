@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "singleAgentInternal": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "role",
+    "singleAgentInternal"
+  ]
+}
